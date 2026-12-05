@@ -126,6 +126,23 @@ CI 会编译并执行 `scripts/validate_decision_system.py`，检查 Schema、Ha
 
 后续 128K / 256K / 384K / 512K / 768K / 1M、32K-output E2E、Pure Prefill、Peak Memory/KV、cold-cache isolation、质量、24h soak、PRO 6000、2×/4× GB10、Apple / AMD 等完成后，继续追加；没有可靠实测的数据保持“未测 / 不可计算”。
 
+## 与其他组件的关系
+
+本仓提供评测事实和参考，不接管应用的内容、知识准入或运行状态。以下是职责与可选组合方向，新增 Wiki/语义组件仍处于初始化阶段，不将规划写成已完成集成。
+
+| 组件或仓库 | 主要职责 | 与本仓的关系及状态 |
+| --- | --- | --- |
+| **local-llm-cross-platform-benchmark** | 保存限定条件下的模型实测、质量与性能记录及可复现依据 | 已有实验与结果以原证据和限定环境为准；不增加本轮未执行的模型或业务实测结论 |
+| [infra-model-runtime](https://github.com/kongbu0621/infra-model-runtime) | 管理模型配置、协议、逐调用身份与状态、用量预算、取消和恢复 | 可消费评测依据辅助目标选择；本仓的推理栈/runtime 字段不特指该组件，也未形成自动路由集成 |
+| [llm-wiki-core](https://github.com/kongbu0621/llm-wiki-core) | 整理获准材料，生成带证据的草稿与绑定基础修订的更新提案 | 未来可用于评价整理质量和总消耗；新组件未实现，现有吞吐结果不等于 Wiki 任务验收 |
+| [knowledge-semantics](https://github.com/kongbu0621/knowledge-semantics) | 提供语义定义版本、概念与关系、证据关联、血缘及查询机制 | 未来可表达评测条件和结果关联；定义包与适配待实现，不把不同配置按模型同名合并 |
+| [infra-artifact-ledger](https://github.com/kongbu0621/infra-artifact-ledger) | 保存成果稳定身份、不可变版本、准确内容与来源关系 | 可按需归档准确评测成果；本仓现有文件和证据组织不因此自动迁移，专用接入未实现 |
+| [domain-operational-knowledge-core（K）](https://github.com/kongbu0621/domain-operational-knowledge-core) | 管理正式运行知识的候选、明确审查、有效版本、采用、反馈及修订退休 | 评测经验可由应用作为候选依据；有效知识仍须遵循 K 的明确审查 |
+| [control-production-plane（P）](https://github.com/kongbu0621/control-production-plane) | 协调生产目标、任务尝试、执行、验证与接续 | 可按需协调获准实验；本仓不成为通用生产调度器，专用接入未实现 |
+| [infra-local-hand](https://github.com/kongbu0621/infra-local-hand) | 执行获准机器任务，返回原任务状态、结果与封存证据 | 可按部署许可提供执行能力；本仓不默认获得机器权限或已有专用执行链 |
+
+业务应用仍需用自己的真实任务、独立保留题和质量标准验证收益。模型速度、结构校验、引用质量、事实正确性、人工返工和费用分别衡量；不能用高吞吐或单次高分代替产品验收。公共评测不依赖维护者的私有知识材料或业务仓库。
+
 ## 核心原则
 
 1. **主结果只来自真实拥有并实际运行过的硬件。** `planned` 仅表示未来可能接入，不进入正式结果或排名。
